@@ -31,6 +31,24 @@ const quantidadeCarrinho = document.getElementById("quantidade-carrinho");
 // BOTÕES DE ADICIONAR
 const botoesAdicionar = document.querySelectorAll(".adicionar-carrinho");
 
+// NOTIFICAÇÃO
+const notificacao = document.getElementById("notificacao");
+
+let temporizadorNotificacao;
+
+function mostrarNotificacao(nomeProduto) {
+    notificacao.querySelector("p").textContent =
+        nomeProduto + " foi adicionado ao carrinho!";
+
+    notificacao.classList.add("ativa");
+
+    clearTimeout(temporizadorNotificacao);
+
+    temporizadorNotificacao = setTimeout(() => {
+        notificacao.classList.remove("ativa");
+    }, 2500);
+}
+
 // ADICIONAR PRODUTO
 botoesAdicionar.forEach((botao) => {
 
@@ -40,6 +58,7 @@ botoesAdicionar.forEach((botao) => {
 
         const nome = produto.dataset.nome;
         const preco = Number(produto.dataset.preco);
+        const imagem = produto.querySelector("img").getAttribute("src");
 
         const itemExistente = carrinho.find(
             (item) => item.nome === nome
@@ -49,13 +68,16 @@ botoesAdicionar.forEach((botao) => {
             itemExistente.quantidade++;
         } else {
             carrinho.push({
-                nome: nome,
-                preco: preco,
-                quantidade: 1
-            });
+            nome: nome,
+            preco: preco,
+            imagem: imagem,
+            quantidade: 1
+});
         }
 
         atualizarCarrinho();
+
+        mostrarNotificacao(nome);
 
     });
 
@@ -79,14 +101,26 @@ function atualizarCarrinho() {
         elemento.classList.add("item-carrinho");
 
         elemento.innerHTML = `
-            <h4>${item.nome}</h4>
-            <p>Quantidade: ${item.quantidade}</p>
-            <strong>
-                ${(item.preco * item.quantidade).toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL"
-                })}
-            </strong>
+            <div class="item-carrinho-info">
+                <div>
+                    <h4>${item.nome}</h4>
+                    <div class="controles-quantidade">
+                        <button class="diminuir" data-nome="${item.nome}">−</button>
+
+                        <span>${item.quantidade}</span>
+
+                        <button class="aumentar" data-nome="${item.nome}">+</button>
+                    </div>
+                    <strong>
+                        ${(item.preco * item.quantidade).toLocaleString("pt-BR", {
+                            style: "currency",
+                            currency: "BRL"
+                        })}
+                    </strong>
+                </div>
+
+                <img src="${item.imagem}" alt="${item.nome}">
+            </div>
         `;
 
         itensCarrinho.appendChild(elemento);
@@ -104,4 +138,50 @@ function atualizarCarrinho() {
 
     quantidadeCarrinho.textContent = quantidade;
 
+    // AUMENTAR QUANTIDADE
+    document.querySelectorAll(".aumentar").forEach((botao) => {
+
+        botao.addEventListener("click", () => {
+
+            const nome = botao.dataset.nome;
+
+            const item = carrinho.find(
+                (produto) => produto.nome === nome
+            );
+
+            if (item) {
+                item.quantidade++;
+                atualizarCarrinho();
+            }
+
+        });
+
+    });
+
+    // DIMINUIR QUANTIDADE
+    document.querySelectorAll(".diminuir").forEach((botao) => {
+
+        botao.addEventListener("click", () => {
+
+            const nome = botao.dataset.nome;
+
+            const item = carrinho.find(
+                (produto) => produto.nome === nome
+            );
+
+            if (item) {
+                item.quantidade--;
+
+                if (item.quantidade <= 0) {
+                    carrinho = carrinho.filter(
+                        (produto) => produto.nome !== nome
+                    );
+                }
+
+                atualizarCarrinho();
+            }
+
+        });
+
+    });
 }
