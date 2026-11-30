@@ -6,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Joseiel Débora | Beleza e Cuidados</title>
+    <title>Josiele Débora | Beleza e Cuidados</title>
 
-    <meta name="description" content="Conheça Joseiel Débora. Produtos de beleza, maquiagem e cuidados pessoais.">
+    <meta name="description" content="Conheça Josiele Débora. Produtos de beleza, maquiagem e cuidados pessoais.">
 
     <meta name="theme-color" content="#f7eeee">
 
@@ -20,7 +20,7 @@
     <header class="cabecalho">
 
         <a href="#inicio" class="logo">
-            Joseiel Débora
+            Josiele Débora
         </a>
 
         <nav>
@@ -29,6 +29,11 @@
             <a href="#produtos">Produtos</a>
             <a href="#contato">Contato</a>
         </nav>
+
+        <button class="botao-carrinho"  id="abrir-carrinho">
+            🛍️ Carrinho
+            <span id="quantidade-carrinho">0</span>
+        </button>
 
     </header>
 
@@ -89,7 +94,7 @@
             </p>
 
             <div class="produtos-lista">
-                <article class="produto">
+                <article class="produto" data-nome="Gel de limpeza facial" data-preco="59.90">
                     <img src="imagens/gel-limpeza.jpeg" alt="Gel de limpeza facial">
                     <h3>Gel de limpeza facial</h3>
                     <p>Uma opção para sua rotina de cuidados com a pele.</p>
@@ -100,7 +105,7 @@
                     </a>
                 </article>
 
-                <article class="produto">
+                <article class="produto" data-nome="Creme hidratante" data-preco="79.90">
                     <img src="imagens/creme-hidratante.jpeg" alt="Creme hidratante">
                     <h3>Creme hidratante</h3>
                     <p>Um cuidado especial para sua pele.</p>
@@ -111,7 +116,7 @@
                     </a>
                 </article>
 
-                <article class="produto">
+                <article class="produto" data-nome="Batom cremoso" data-preco="39.90">
                     <img src="imagens/batom.jpeg" alt="Batom cremoso">
                     <h3>Batom cremoso</h3>
                     <p>Cor e beleza para completar seu visual.</p>
@@ -122,7 +127,7 @@
                     </a>
                 </article>
 
-                <article class="produto">
+                <article class="produto" data-nome="Sérum facial" data-preco="89.90">
                     <img src="imagens/serum.jpeg" alt="Sérum facial">
                     <h3>Sérum facial</h3>
                     <p>Um toque especial na sua rotina de beleza.</p>
@@ -152,13 +157,37 @@
             >
                 Falar pelo WhatsApp
             </a>
-
         </section>
+
+        <div class="carrinho-fundo" id="carrinho-fundo">
+            <div class="carrinho-painel">
+
+                <div class="carrinho-topo">
+                    <h2>Meu carrinho</h2>
+                    <button id="fechar-carrinho" aria-label="Fechar carrinho">
+                        &times;
+                    </button>
+                </div>
+
+                <div id="itens-carrinho">
+                    <p>Seu carrinho está vazio.</p>
+                </div>
+
+                <div class="carrinho-rodape">
+                    <h3>Total: <span id="total-carrinho">R$ 0,00</span></h3>
+
+                    <button id="finalizar-compra" class="botao">
+                        Finalizar pelo WhatsApp
+                    </button>
+                </div>
+
+            </div>
+        </div>
 
     </main>
 
     <footer>
-        <p>Joseiel Débora | Beleza e Cuidados</p>
+        <p>Josiele Débora | Beleza e Cuidados</p>
     </footer>
 
     <script src="script.js"></script>
