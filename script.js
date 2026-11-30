@@ -21,7 +21,7 @@ carrinhoFundo.addEventListener("click", (evento) => {
 });
 
 // LISTA DE PRODUTOS NO CARRINHO
-let carrinho = [];
+let carrinho = JSON.parse(localStorage.getItem("carrinhoJosiele")) || [];
 
 // ELEMENTOS DO HTML
 const itensCarrinho = document.getElementById("itens-carrinho");
@@ -111,6 +111,9 @@ function atualizarCarrinho() {
 
                         <button class="aumentar" data-nome="${item.nome}">+</button>
                     </div>
+                    <button class="remover-item" data-nome="${item.nome}">
+                       🗑️ Remover
+                    </button>
                     <strong>
                         ${(item.preco * item.quantidade).toLocaleString("pt-BR", {
                             style: "currency",
@@ -122,6 +125,22 @@ function atualizarCarrinho() {
                 <img src="${item.imagem}" alt="${item.nome}">
             </div>
         `;
+        // REMOVER PRODUTO
+        // PRIMEIRO COLOCA O PRODUTO NO HTML
+            itensCarrinho.appendChild(elemento);
+
+            // DEPOIS PROGRAMA O BOTÃO DE REMOVER
+            elemento.querySelector(".remover-item").addEventListener("click", () => {
+
+                const nome = item.nome;
+
+                carrinho = carrinho.filter(
+                    (produto) => produto.nome !== nome
+                );
+
+                atualizarCarrinho();
+
+            });
 
         itensCarrinho.appendChild(elemento);
 
@@ -137,6 +156,10 @@ function atualizarCarrinho() {
     });
 
     quantidadeCarrinho.textContent = quantidade;
+    // SALVAR CARRINHO NO NAVEGADOR
+    localStorage.setItem("carrinhoJosiele", JSON.stringify(carrinho));
+    // CONTROLAR BOTÃO DE FINALIZAÇÃO
+    finalizarCompra.disabled = carrinho.length === 0;
 
     // AUMENTAR QUANTIDADE
     document.querySelectorAll(".aumentar").forEach((botao) => {
@@ -185,3 +208,92 @@ function atualizarCarrinho() {
 
     });
 }
+
+// FINALIZAR PEDIDO PELO WHATSAPP
+
+const finalizarCompra = document.getElementById("finalizar-compra");
+
+finalizarCompra.addEventListener("click", () => {
+
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio! Adicione algum produto antes de finalizar.");
+        return;
+    }
+
+    let mensagem = "Olá, Josiele! Gostaria de fazer um pedido. 💗\n\n";
+
+    mensagem += "*MEU PEDIDO:*\n\n";
+
+    let total = 0;
+
+    carrinho.forEach((item) => {
+
+        const subtotal = item.preco * item.quantidade;
+
+        total += subtotal;
+
+        mensagem += `• ${item.nome}\n`;
+        mensagem += `Quantidade: ${item.quantidade}\n`;
+        mensagem += `Preço: ${subtotal.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        })}\n\n`;
+
+    });
+
+    mensagem += "--------------------------\n";
+
+    mensagem += `*TOTAL: ${total.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    })}*\n\n`;
+
+    mensagem += "Aguardo seu retorno para confirmar o pedido! 😊";
+
+    const telefone = "5581984275018";
+
+    const link = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(link, "_blank");
+
+});
+
+// INICIALIZAR CARRINHO AO ABRIR A PÁGINA
+atualizarCarrinho();
+
+// FILTROS DA VITRINE
+const botoesFiltro = document.querySelectorAll(".filtro");
+const produtos = document.querySelectorAll(".produto");
+
+botoesFiltro.forEach((botao) => {
+
+    botao.addEventListener("click", () => {
+
+        const categoriaSelecionada = botao.dataset.filtro;
+
+        // ATUALIZAR BOTÃO ATIVO
+        botoesFiltro.forEach((filtro) => {
+            filtro.classList.remove("ativo");
+        });
+
+        botao.classList.add("ativo");
+
+        // FILTRAR PRODUTOS
+        produtos.forEach((produto) => {
+
+            const categoria = produto.dataset.categoria;
+
+            if (
+                categoriaSelecionada === "todos" ||
+                categoria === categoriaSelecionada
+            ) {
+                produto.style.display = "";
+            } else {
+                produto.style.display = "none";
+            }
+
+        });
+
+    });
+
+});

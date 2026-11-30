@@ -226,6 +226,7 @@ footer {
     text-align: left;
     box-shadow: 0 8px 25px rgba(105, 71, 81, .07);
     transition: .3s;
+    position: relative;
 }
 
 .produto:hover {
@@ -352,8 +353,10 @@ footer {
 /* ITENS */
 #itens-carrinho {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 25px 0;
+    padding: 25px 0 40px;
+    scrollbar-width: thin;
 }
 
 /* RODAPÉ */
@@ -519,4 +522,146 @@ footer {
 .controles-quantidade span {
     font-weight: 600;
     color: var(--vinho);
+}
+
+/* BOTÃO REMOVER PRODUTO */
+.remover-item {
+    background: transparent;
+    border: none;
+    color: var(--rosa-escuro);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 0;
+    transition: .2s;
+}
+
+.remover-item:hover {
+    color: #a83245;
+    text-decoration: underline;
+}
+
+/* BOTÃO DE FINALIZAÇÃO DESABILITADO */
+.carrinho-rodape .botao:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* FILTROS DE PRODUTOS */
+.filtros-produtos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px auto 10px;
+}
+
+.filtro {
+    padding: 11px 22px;
+    border: 1px solid var(--rosa);
+    border-radius: 30px;
+    background: white;
+    color: var(--vinho);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filtro:hover,
+.filtro.ativo {
+    background: var(--vinho);
+    color: white;
+    border-color: var(--vinho);
+}
+
+@media (max-width: 480px) {
+    .filtros-produtos {
+        gap: 8px;
+    }
+
+    .filtro {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+/* ETIQUETAS DOS PRODUTOS */
+
+.etiqueta {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    z-index: 2;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    text-shadow: rgb(46, 46, 46) 0px 1px 3px;
+    box-shadow: rgb(114, 114, 114) 0px 1px 5px;
+}
+
+.etiqueta.destaque {
+    background: var(--vinho);
+    color: white;
+}
+
+.etiqueta.novidade {
+    background: var(--dourado);
+    color: white;
+}
+
+.etiqueta.oferta {
+    background: var(--rosa-escuro);
+    color: white;
+}
+
+.aviso-demonstracao {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 16px;
+    background: #f7eeee;
+    color: var(--vinho);
+    border: 1px solid var(--rosa);
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 65px 8%;
+    background: #f7eeee;
+    text-align: center;
+}
+
+.beneficio {
+    padding: 25px;
+}
+
+.beneficio span {
+    font-size: 32px;
+}
+
+.beneficio h3 {
+    color: var(--vinho);
+    margin: 15px 0 10px;
+}
+
+.beneficio p {
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .beneficios {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
 }

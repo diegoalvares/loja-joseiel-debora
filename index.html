@@ -97,8 +97,29 @@
                 Descubra opções para sua rotina de beleza.
             </p>
 
+            <p class="aviso-demonstracao">
+                Catálogo demonstrativo. Produtos e valores ilustrativos.
+            </p>
+
+            <div class="filtros-produtos">
+
+                <button class="filtro ativo" data-filtro="todos">
+                    Todos
+                </button>
+
+                <button class="filtro" data-filtro="pele">
+                    Cuidados com a pele
+                </button>
+
+                <button class="filtro" data-filtro="maquiagem">
+                    Maquiagem
+                </button>
+
+            </div>
+
             <div class="produtos-lista">
-                <article class="produto" data-nome="Gel de limpeza facial" data-preco="59.90">
+                <article class="produto" data-nome="Gel de limpeza facial" data-preco="59.90" data-categoria="pele">
+                    <span class="etiqueta destaque">Mais vendido</span>
                     <img src="imagens/gel-limpeza.jpeg" alt="Gel de limpeza facial">
                     <h3>Gel de limpeza facial</h3>
                     <p>Uma opção para sua rotina de cuidados com a pele.</p>
@@ -112,7 +133,8 @@
                     </a>
                 </article>
 
-                <article class="produto" data-nome="Creme hidratante" data-preco="79.90">
+                <article class="produto" data-nome="Gel de limpeza facial" data-preco="59.90" data-categoria="pele">
+                    <span class="etiqueta novidade">Novidade</span>
                     <img src="imagens/creme-hidratante.jpeg" alt="Creme hidratante">
                     <h3>Creme hidratante</h3>
                     <p>Um cuidado especial para sua pele.</p>
@@ -126,7 +148,8 @@
                     </a>
                 </article>
 
-                <article class="produto" data-nome="Batom cremoso" data-preco="39.90">
+                <article class="produto" data-nome="Gel de limpeza facial" data-preco="59.90" data-categoria="maquiagem">
+                    <span class="etiqueta oferta">Oferta especial</span>
                     <img src="imagens/batom.jpeg" alt="Batom cremoso">
                     <h3>Batom cremoso</h3>
                     <p>Cor e beleza para completar seu visual.</p>
@@ -140,7 +163,8 @@
                     </a>
                 </article>
 
-                <article class="produto" data-nome="Sérum facial" data-preco="89.90">
+                <article class="produto" data-nome="Gel de limpeza facial" data-preco="59.90" data-categoria="pele">
+                    <span class="etiqueta novidade">Novidade</span>
                     <img src="imagens/serum.jpeg" alt="Sérum facial">
                     <h3>Sérum facial</h3>
                     <p>Um toque especial na sua rotina de beleza.</p>
@@ -155,6 +179,32 @@
                 </article>
             </div>
 
+        </section>
+
+        <section class="beneficios">
+            <div class="beneficio">
+                <span>💖</span>
+                <h3>Atendimento especial</h3>
+                <p>Um atendimento pensado para você.</p>
+            </div>
+
+            <div class="beneficio">
+                <span>✨</span>
+                <h3>Beleza e cuidado</h3>
+                <p>Opções para valorizar sua rotina.</p>
+            </div>
+
+            <div class="beneficio">
+                <span>📱</span>
+                <h3>Contato fácil</h3>
+                <p>Fale diretamente pelo WhatsApp.</p>
+            </div>
+
+            <div class="beneficio">
+                <span>💳</span>
+                <h3>Facilidade no pagamento</h3>
+                <p>Aceitamos dinheiro, cartão e Pix.</p>
+            </div>
         </section>
 
         <section id="contato" class="contato">
