@@ -665,3 +665,200 @@ footer {
         gap: 10px;
     }
 }
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: #25d366;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+    transition: .3s;
+}
+
+.whatsapp-flutuante:hover {
+    transform: translateY(-5px);
+    background: #1ebe5d;
+}
+
+.whatsapp-flutuante strong {
+    font-size: 22px;
+}
+
+@media (max-width: 480px) {
+    .whatsapp-flutuante {
+        right: 15px;
+        bottom: 15px;
+        padding: 12px 17px;
+    }
+}
+
+.depoimentos {
+    padding: 85px 8%;
+    background: var(--fundo);
+    text-align: center;
+}
+
+.titulo-depoimentos span {
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.titulo-depoimentos h2 {
+    color: var(--vinho);
+    margin: 15px 0;
+}
+
+.titulo-depoimentos p {
+    color: var(--texto);
+}
+
+.depoimentos-lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 45px auto 25px;
+    max-width: 1200px;
+}
+
+.depoimento {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(105, 71, 81, .07);
+}
+
+.estrelas {
+    color: var(--dourado);
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.depoimento p {
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.depoimento h3 {
+    color: var(--vinho);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.aviso-depoimentos {
+    color: var(--rosa-escuro);
+    font-size: 11px;
+}
+
+@media (max-width: 768px) {
+    .depoimentos-lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sobre {
+    padding: 85px 10%;
+    text-align: center;
+    background: #f7eeee;
+}
+
+.sobre h2 {
+    color: var(--vinho);
+    margin-bottom: 25px;
+}
+
+.sobre p {
+    max-width: 750px;
+    margin: 0 auto 18px;
+    color: var(--texto);
+    line-height: 1.8;
+}
+
+.sobre .botao {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.como-comprar {
+    padding: 85px 8%;
+    background: white;
+    text-align: center;
+}
+
+.titulo-compras span {
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.titulo-compras h2 {
+    color: var(--vinho);
+    margin: 15px 0;
+}
+
+.titulo-compras p {
+    color: var(--texto);
+}
+
+.etapas-compra {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 45px auto 0;
+}
+
+.etapa-compra {
+    padding: 25px 18px;
+    background: var(--fundo);
+    border-radius: 12px;
+}
+
+.etapa-compra span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--vinho);
+    color: white;
+    font-weight: 700;
+}
+
+.etapa-compra h3 {
+    color: var(--vinho);
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+.etapa-compra p {
+    color: var(--texto);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .etapas-compra {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .etapas-compra {
+        grid-template-columns: 1fr;
+    }
+}
