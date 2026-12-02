@@ -1,2 +1,2 @@
-# loja-joseiel-debora
-loja de vendas da mary kay de mozinho
+# loja-josiele-debora
+loja de vendas de beleza.
